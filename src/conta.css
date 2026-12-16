@@ -1,0 +1,23 @@
+/* Telas de login e o menu da conta, no mesmo visual do painel. */
+[hidden]{display:none !important}
+.carregando{min-height:100vh;display:grid;place-items:center;color:var(--mute)}
+.entrar{min-height:100vh;display:grid;place-items:center;padding:24px}
+.cartao{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;width:min(420px,100%);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.cartao h1{font-weight:400;font-size:30px;margin:4px 0 18px;letter-spacing:-.01em}
+.cartao h2{font-size:17px;margin:20px 0 4px}
+.cartao p{margin:4px 0}
+.cartao form{display:grid;gap:14px}
+.cartao label{display:grid;gap:6px;color:var(--mute);font-size:15px}
+.cartao input[type=email],.cartao input[type=password]{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;color:var(--ink);font:inherit;font-size:16px}
+.cartao button{width:100%}
+.cartao .trocar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:14px}
+.cartao .trocar button,.cartao button.link{width:auto;background:none;border:0;color:var(--sky);padding:6px 0;min-height:36px}
+.cartao .linha{display:flex;gap:8px;margin-top:16px}
+.msg{min-height:1.4em;font-size:15px;margin:0}
+.msg.erro{color:var(--pink)}
+.msg.ok{color:var(--sobe)}
+.conta-menu{position:fixed;inset:0;background:rgba(5,20,36,.6);display:grid;place-items:start end;padding:72px max(clamp(20px,5vw,48px),env(safe-area-inset-right)) 20px;z-index:50}
+.conta-menu .cartao{display:grid;gap:8px}
+.botao-arquivo{display:flex !important;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;color:var(--ink) !important;cursor:pointer;font-size:16px !important}
+.botao-arquivo:hover{border-color:var(--sky)}
+@media(max-width:560px){.conta-menu{place-items:end stretch;padding:16px}.cartao{width:100%}}

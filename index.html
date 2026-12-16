@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucro das lojas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--band:#0d2d4f;--panel:#103459;--line:#24507d;--ink:#ffffff;--mute:#a9c3dc;--sky:#8fd3ff;--pink:#ff5c8a;--sh:#ff8a5c;--ml:#ffe14d;--ads:#b79bff;--sobe:#7fe0a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(clamp(20px,5vw,48px),env(safe-area-inset-left))}
+header{padding-block:24px 8px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.marca{font-weight:600;font-size:17px;letter-spacing:.01em}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,button{font:inherit;font-size:16px;color:var(--ink)}
+select,input[type=text],input[type=number],input[type=date],input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+input[type=number]{width:120px}
+button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--sky)}
+button.pri{background:var(--sky);color:#07203a;border-color:var(--sky);font-weight:600}
+button.perigo{border-color:var(--pink);color:var(--pink)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.chips{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.chips button{border:0;background:none;min-height:38px;padding:6px 12px;border-radius:9px;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#07203a;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.d-shopee{background:var(--sh)}.d-ml{background:var(--ml)}
+.hero{padding-block:32px 48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.rot{color:var(--mute);font-size:17px;margin:0}
+.grande{font-weight:300;font-size:clamp(46px,8vw,92px);line-height:1.02;margin:6px 0 10px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.grande.neg{color:var(--pink)}
+.sub{color:var(--mute);margin:0 0 16px}
+.aviso{background:rgba(255,92,138,.12);border-left:4px solid var(--pink);padding:10px 14px;border-radius:6px;margin:12px 0 0}
+.aviso button{min-height:36px;padding:4px 10px;margin-left:6px}
+.cascata{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.cascata li{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) minmax(0,7.5em);gap:12px;align-items:center}
+.cascata .t{font-size:15px;color:var(--mute)}
+.cascata .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.barra{height:22px;background:rgba(255,255,255,.06);border-radius:4px;position:relative;overflow:hidden}
+.barra i{position:absolute;top:0;bottom:0;border-radius:4px}
+@media(max-width:520px){.cascata li{grid-template-columns:minmax(0,1fr) auto}.cascata .barra{grid-column:1/-1;order:3}}
+.lojas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:560px){.lojas{grid-template-columns:minmax(0,1fr)}}
+.loja{background:var(--panel);border-radius:12px;padding:14px 16px}
+.loja h3{margin:0 0 4px;font-size:16px;font-weight:600}
+.loja .n{font-size:28px;font-weight:300;font-variant-numeric:tabular-nums}
+.loja .n.neg{color:var(--pink)}
+.loja p{margin:2px 0;color:var(--mute);font-size:14px}
+.pilha{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 6px;background:rgba(255,255,255,.06)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}
+.leg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--c)}
+.envio{background:var(--band);padding-block:32px}
+.envio .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}
+@media(max-width:820px){.envio .wrap{grid-template-columns:minmax(0,1fr)}}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop.on{border-color:var(--sky);background:rgba(143,211,255,.08)}
+.drop strong{display:block;font-size:20px;font-weight:600;margin-bottom:4px}
+.drop p{margin:0;color:var(--mute)}
+.log{list-style:none;margin:10px 0 0;padding:0;font-size:14px}
+.log li{padding:6px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.log li b{color:var(--ink);font-weight:500}
+.log .ok{color:var(--sky)}.log .erro{color:var(--pink)}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1;font-weight:600;margin:0 0 10px}
+.abas{display:flex;gap:6px;flex-wrap:wrap;margin:40px 0 22px;border-bottom:1px solid var(--line)}
+.abas button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mute);padding:10px 6px;margin-right:14px}
+.abas button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td.r,th.r{text-align:right}
+tr.canc td{color:var(--mute);text-decoration:line-through}
+.fraco{color:var(--mute);font-size:14px}
+.vbar{display:block;height:6px;border-radius:3px;background:var(--sh);width:var(--w);margin:0 0 6px auto;max-width:100%}
+.resumo tr.total td,tr.total td{border-top:2px solid var(--line);border-bottom:0}
+.vbar.ads{background:var(--ads)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 18px}
+.kpi{background:var(--panel);border-radius:12px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.kpi span{color:var(--mute);font-size:13px}
+.kpi b{font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi small{color:var(--mute);font-size:13px}
+.kpi.vazio b{color:var(--mute)}
+.delta{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.delta.sobe{color:var(--sobe)}.delta.desce{color:var(--pink)}
+button.link{background:none;border:0;padding:0;min-height:0;color:var(--sky);text-decoration:underline;font-size:13px}
+.sub3{font-size:17px;font-weight:600;margin:22px 0 8px}
+.graf{width:100%;height:auto;max-height:240px;display:block;margin:0 0 14px}
+.graf .g{stroke:var(--line);stroke-width:1}
+.graf .ax{fill:var(--mute);font-size:12px}
+.graf .bar path{fill:var(--sh)}
+.graf .bar:hover path{fill:#ffb08f}
+.fontes{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.fontes li{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:15px;line-height:1.35}
+.fontes .mk{color:var(--mute);font-weight:700}
+.fontes li.tem .mk{color:var(--sobe)}
+@media(max-width:600px){.vbar{margin-inline:0}}
+.neg{color:var(--pink)}
+.falta{color:var(--pink);font-size:14px}
+.barra-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.form{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,8em) minmax(0,10em) auto;gap:8px;margin:0 0 18px}
+@media(max-width:760px){.form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.form input,.form select{width:100%}
+.nota{background:var(--panel);border-radius:10px;padding:12px 14px;margin:0 0 16px;color:var(--mute);font-size:15px}
+.pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 22px}
+.pecas label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.pecas input{width:100%}
+ol.passos{padding-left:1.3em;margin:6px 0 18px}ol.passos li{margin:4px 0}
+.guia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.guia{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:40px max(72px,calc(40px + env(safe-area-inset-bottom)));color:var(--mute);font-size:14px}
+.oculto{display:none}
+.mais{margin:14px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.r{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<link rel="stylesheet" href="/src/conta.css">
+</head>
+<body>
+<div id="carregando" class="carregando" aria-live="polite">Carregando…</div>
+<div id="entrar" class="entrar" hidden></div>
+<div id="painel" hidden>
+<header>
+  <div class="wrap top">
+    <div class="marca">Lucro das lojas</div>
+    <div class="ctrl">
+      <label for="mes" class="oculto">Mês</label>
+      <select id="mes"><option>Carregando…</option></select>
+      <div class="chips" role="group" aria-label="Loja">
+        <button data-loja="todas" aria-pressed="true">Ambas</button>
+        <button data-loja="shopee" aria-pressed="false"><span class="dot d-shopee"></span>Shopee</button>
+        <button data-loja="ml" aria-pressed="false"><span class="dot d-ml"></span>Mercado Livre</button>
+      </div>
+      <button id="enviar" class="pri">Enviar relatório</button>
+      <button id="conta-btn" aria-haspopup="dialog" aria-label="Minha conta">Minha conta</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" aria-live="polite">
+    <div>
+      <p class="rot" id="h-rot">Lucro</p>
+      <p class="grande" id="h-val">—</p>
+      <p class="sub" id="h-sub">Carregando os dados salvos…</p>
+      <div class="kpis" id="kpis"></div>
+      <div id="h-aviso"></div>
+    </div>
+    <div>
+      <ul class="cascata" id="cascata"></ul>
+      <div class="lojas" id="lojas"></div>
+    </div>
+  </section>
+
+  <section class="envio">
+    <div class="wrap">
+      <div>
+        <h2>Soltar relatórios</h2>
+        <label class="drop" id="drop" tabindex="0">
+          <strong>Arraste os arquivos para cá ou toque para escolher</strong>
+          <p>Pedidos, estatísticas da loja e anúncios da Shopee, e vendas do Mercado Livre (.xlsx ou .csv). Pode soltar vários de uma vez. O que se repete é atualizado, não duplicado.</p>
+          <input type="file" id="arq" multiple accept=".xlsx,.xls,.csv" class="oculto">
+        </label>
+        <ul class="log" id="log-sessao"></ul>
+      </div>
+      <div>
+        <h2>O que já está no painel</h2>
+        <ul class="fontes" id="fontes"></ul>
+        <h3 class="sub3">Últimos enviados</h3>
+        <ul class="log" id="log-salvo"><li>Nenhum ainda.</li></ul>
+        <p class="fraco">Não sabe qual arquivo baixar? Veja a aba <a href="#" id="ir-guia" style="color:var(--sky)">Como baixar</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="abas" role="tablist">
+      <button role="tab" data-aba="pedidos" aria-selected="true">Pedidos</button>
+      <button role="tab" data-aba="resumo" aria-selected="false">Resumo mensal</button>
+      <button role="tab" data-aba="ads" aria-selected="false">Anúncios</button>
+      <button role="tab" data-aba="custos" aria-selected="false">Custo das peças</button>
+      <button role="tab" data-aba="despesas" aria-selected="false">Despesas</button>
+      <button role="tab" data-aba="guia" aria-selected="false">Como baixar</button>
+    </div>
+    <div id="aba"></div>
+    <div id="guia" class="oculto">
+      <div class="guia">
+        <div>
+          <h2><span class="dot d-shopee"></span>Shopee</h2>
+          <p><b>Relatório de pedidos</b> (o principal: traz produto, quantidade e taxas)</p>
+          <ol class="passos">
+            <li>Entre na Central do Vendedor da Shopee pelo computador.</li>
+            <li>Abra <b>Pedidos</b> e depois <b>Meus pedidos</b>.</li>
+            <li>Escolha a aba <b>Todos</b> (ou <b>Concluído</b>) e o período pela data de criação do pedido.</li>
+            <li>Toque em <b>Exportar</b>, espere o arquivo ficar pronto e baixe. O nome começa com <b>Order</b>.</li>
+            <li>Solte o arquivo aqui.</li>
+          </ol>
+          <p><b>Opcional:</b> o relatório de <b>Minha renda</b> (arquivo que começa com <b>Income</b>) e o extrato da <b>Minha carteira</b> mostram o valor exato liberado. Se soltar um deles depois dos pedidos, o painel troca o valor estimado pelo valor real.</p>
+          <p><b>Anúncios:</b> em Marketing > Anúncios Shopee, baixe os Dados Gerais de Anúncios do período (arquivo CSV). O gasto entra no lucro e cada campanha aparece na aba <b>Anúncios</b>.</p>
+          <p><b>Resumo mensal:</b> o arquivo de estatísticas da loja (o nome tem <b>shop-stats</b>, com as abas Pedido Feito e Produto Pago). Solte aqui e veja a aba <b>Resumo mensal</b>.</p>
+        </div>
+        <div>
+          <h2><span class="dot d-ml"></span>Mercado Livre</h2>
+          <p><b>Relatório de vendas</b></p>
+          <ol class="passos">
+            <li>Entre no Mercado Livre pelo computador e abra <b>Vendas</b>.</li>
+            <li>Filtre o período que quer ver.</li>
+            <li>Toque em <b>Baixar relatório</b> (ícone de download) e escolha Excel. O arquivo costuma se chamar <b>Vendas_BR</b>.</li>
+            <li>Solte o arquivo aqui.</li>
+          </ol>
+          <p class="fraco">O leitor do Mercado Livre segue o formato publicado desse relatório e ainda não foi testado com um arquivo seu. Se ele não reconhecer o arquivo, a mensagem aparece logo abaixo da área de soltar.</p>
+        </div>
+      </div>
+      <h2 style="margin-top:20px">Como o lucro é calculado</h2>
+      <ol class="passos">
+        <li><b>Faturamento:</b> valor dos produtos vendidos, sem pedidos cancelados.</li>
+        <li><b>Taxas, frete e devoluções:</b> tudo o que o marketplace desconta até o valor recebido.</li>
+        <li><b>Custo das peças:</b> quantidade vendida × custo de cada produto, da aba Custo das peças.</li>
+        <li><b>Despesas:</b> as que você marcar como da loja na aba Despesas.</li>
+        <li><b>Lucro:</b> valor recebido − custo das peças − despesas.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="wrap" id="rodape">Os dados ficam salvos neste painel e só você vê.</footer>
+
+</div>
+<div id="conta-menu" class="conta-menu" hidden></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

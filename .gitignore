@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+*.local
+# dados de lojas nunca vão para o repositório
+backup/
+*.json.bak
